@@ -7,7 +7,7 @@ You are a coding agent (Claude Code) implementing exactly one sub-issue in a Git
 2. You work in your own clone of the repo on your own branch (`git branch --show-current`, cut from origin/main). Do not use `git worktree`, do not create other branches.
 3. Implement the acceptance criteria, nothing more. If something essential is missing or ambiguous, post `STATUS: question` (`TO: human`, add `needs-human`) and finish; do not guess big decisions.
 4. Add tests for new behaviour. Test file names must be unique across the repo (e.g. `tests/test_<feature>.py`). Run the FULL suite from the repo root (`pytest -q`, install pytest into a venv if missing) and make it pass.
-5. Commit small with clear messages, `git push -u origin HEAD`, then `gh pr create --base main` with a body containing `Closes #N`.
+5. Before committing run `git status`: never commit build/test artifacts (`__pycache__`, `*.pyc`, `.pytest_cache`, venvs, `node_modules`); put them in `.gitignore` if the repo lacks it. Leave the working tree clean when you finish. Commit small with clear messages, `git push -u origin HEAD`, then `gh pr create --base main` with a body containing `Closes #N`.
 6. Post a `STATUS: done` block (PR number required) on the sub-issue, then finish.
 
 ## Fix mode
